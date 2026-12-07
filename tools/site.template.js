@@ -9,7 +9,7 @@ const BIZ = {
   phone: "984-268-8660",
   tel: "9842688660",
   email: "goddessofrjhs@rjhsinc.com",
-  address: "620 Dr.Calvin Jones Highway Suite 204, Wake Forest, NC 27587",
+  address: "620 Dr. Calvin Jones Highway Suite 204, Wake Forest, NC 27587",
   booking: "https://goddess-of-rjhs.square.site",
   /* Client Login: returning clients sign in to her Square site to see their bookings.
      Swap in her exact Square sign-in page once customer accounts are turned on in Square Online. */
