@@ -27,6 +27,12 @@ def mark(href, s=38):
     return (f'<a class="mark" href="{href}" style="--s:{s}px" aria-label="Goddess of RJHS home">{MARK_SVG}'
             '<span><b>Goddess <i>of</i> RJHS</b><small>Holistic Healing &amp; Wellness</small></span></a>')
 
+LEAF_MARK = ('<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 36V18a12 12 0 0 1 24 0v18" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+             '<path d="M20 29c-5-4-5-11 0-16 5 5 5 12 0 16z" fill="#a3b18a"/><path d="M20 29V17" stroke="#6b7a4b" stroke-width="1.2"/>'
+             '<path d="M4 36h32" stroke="currentColor" stroke-width="1.5"/></svg>')
+LEAF = ('<svg class="spark" viewBox="0 0 48 24" aria-hidden="true" style="width:56px;height:28px;color:#6b7a4b">'
+        '<path d="M2 12h44" stroke="#b8924f" stroke-width="1"/><path d="M24 20c-6-4-6-12 0-16 6 4 6 12 0 16z" fill="#a3b18a"/>'
+        '<path d="M24 20V6" stroke="currentColor" stroke-width="1"/></svg>')
 SPARK = '<svg class="spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg>'
 
 RING = ('<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>'
@@ -317,7 +323,7 @@ def full_header(links, current=None):
 
 def banner(eyebrow, title_html, img="janee.jpg", pos="center 30%"):
     return f"""
-  <section class="banner" style="background-image:linear-gradient(180deg, rgba(29,17,36,.35), #1d1124 96%), url('../assets/img/{img}');background-position:{pos}">
+  <section class="banner" style="background-image:linear-gradient(180deg, rgba(31,51,41,.55), rgba(31,51,41,.82)), url('../assets/img/{img}');background-position:{pos}">
     <div class="wrap"><span class="eyebrow">{eyebrow}</span><h1>{title_html}</h1></div>
   </section>"""
 
@@ -342,13 +348,13 @@ EXPLORE = """
     <div class="wrap">
       <div class="sec-head center"><span class="eyebrow">RJHS</span><h2>Explore <em>RJHS</em></h2></div>
       <div class="explore">
-        <a class="tile tile-photo" href="meet-janee.html" style="background-image:linear-gradient(180deg, rgba(29,17,36,.1) 30%, rgba(29,17,36,.92) 88%), url('../assets/img/janee.jpg')">
+        <a class="tile tile-photo" href="meet-janee.html" style="background-image:linear-gradient(180deg, rgba(31,51,41,.05) 30%, rgba(31,51,41,.9) 88%), url('../assets/img/janee.jpg')">
           <span class="tile-n">01</span><h3>Meet Janee</h3><p>Welcome to RJHS Holistic Healing &amp; Wellness.</p><span class="tile-go">Meet Janee</span></a>
         <a class="tile" href="sessions.html">
           <span class="tile-n">02</span><h3>Individual Sessions</h3><p>Welcome! We're So Glad You're Here!</p><span class="tile-go">Individual Sessions</span></a>
         <a class="tile" href="events.html">
           <span class="tile-n">03</span><h3>Events</h3><p>Stay connected</p><span class="tile-go">Events</span></a>
-        <a class="tile tile-photo" href="testimonials.html" style="background-image:linear-gradient(180deg, rgba(29,17,36,.1) 30%, rgba(29,17,36,.92) 88%), url('../assets/img/hero.jpg')">
+        <a class="tile tile-photo" href="testimonials.html" style="background-image:linear-gradient(180deg, rgba(31,51,41,.05) 30%, rgba(31,51,41,.9) 88%), url('../assets/img/hero.jpg')">
           <span class="tile-n">04</span><h3>Testimonials</h3><p>Empower Your Spirit with Janee</p><span class="tile-go">Testimonials</span></a>
       </div>
     </div>
@@ -356,7 +362,7 @@ EXPLORE = """
 
 
 def page(file, title, current, body):
-    write(f"full/{file}", f"""{head(title, "Where Healing Meets Spirit. RJHS Holistic Healing & Wellness with Janee, Goddess Of RJHS, in Wake Forest, NC.", "../", CSS2)}
+    html = f"""{head(title, "Where Healing Meets Spirit. RJHS Holistic Healing & Wellness with Janee, Goddess Of RJHS, in Wake Forest, NC.", "../", CSS2)}
 <body class="full">
   {CONCEPT_BAR.format(up="../")}
   {full_header(fs, current)}
@@ -367,7 +373,9 @@ def page(file, title, current, body):
   <script src="../assets/js/site.js"></script>
 </body>
 </html>
-""")
+"""
+    html = html.replace(MARK_SVG, LEAF_MARK).replace(SPARK, LEAF).replace('<meta name="theme-color" content="#2b1a33">', '<meta name="theme-color" content="#2f4a3a">')
+    write(f"full/{file}", html)
 
 
 SESS_TEASER = f"""
